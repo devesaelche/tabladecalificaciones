@@ -26,6 +26,6 @@ Las notas inferiores a 5 cuentan como insuficiente. Los valores NP, NE, exento o
 
 ## Personalizar
 
-- **Logo:** sustituye `logo-devesa.svg` por el logo del centro con el mismo nombre. Si usas un PNG, cambia la ruta en `index.html` y en `app.js`.
+- **Logo:** sustituye `logo-devesa.png` por el logo del centro con el mismo nombre. Si usas otro formato, cambia la ruta en `index.html` y en `app.js`.
 - **Colores:** la primera línea de `styles.css` define `--main` (color principal) y `--bg` (fondo).
 - **Código del acta en calidad:** edita `config.js` (por ejemplo `var ACTA_CODE = 'PC 04 · Edición 1';`).
