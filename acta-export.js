@@ -1,12 +1,12 @@
 'use strict';
 globalThis.ActaExport = (() => {
   const termNames = ['1.ª Eval.','2.ª Eval.','3.ª Eval.','Final'];
-  const burgundy = '#065f58';
+  const burgundy = '#1f4e3c';
   const chartGroups = [
-    {name:'Todo aprobado',color:'#0b7a72',count:data=>data.allPass},
-    {name:'1 o 2 IN',color:'#f3e7d6',count:data=>data.anyFail-data.threeFail},
+    {name:'Todo aprobado',color:'#2f6b54',count:data=>data.allPass},
+    {name:'1 o 2 IN',color:'#ede4d9',count:data=>data.anyFail-data.threeFail},
     {name:'3 o más IN',color:burgundy,count:data=>data.threeFail},
-    {name:'Sin notas',color:'#ece3d6',count:data=>data.roster-data.evaluated}
+    {name:'Sin notas',color:'#e6e1da',count:data=>data.roster-data.evaluated}
   ];
   const headings = ['Indicador',...termNames.flatMap(name=>[name+' Nº',name+' %'])];
   const failureHeaders = ['Alumno/a','Asignaturas con IN','N.º IN'];
@@ -30,7 +30,7 @@ globalThis.ActaExport = (() => {
       }
     }
     function heading(value) {
-      reserve(15);y+=5;doc.setTextColor(burgundy);wrap(value,10,true);doc.setTextColor('#2b2016');
+      reserve(15);y+=5;doc.setTextColor(burgundy);wrap(value,10,true);doc.setTextColor('#1f2a24');
     }
     function table(columns,rows,widths) {
       for (const [rowIndex,row] of [columns,...rows].entries()) {
@@ -39,16 +39,16 @@ globalThis.ActaExport = (() => {
         const height=Math.max(...lines.map(values=>values.length))*3.75+2;
         reserve(height);
         let x=margin;
-        if(!rowIndex){doc.setFillColor('#f1d9bc');doc.rect(margin,y-3,180,height,'F');}
+        if(!rowIndex){doc.setFillColor('#f1e3cc');doc.rect(margin,y-3,180,height,'F');}
         for (const [index,text] of lines.entries()) {
           doc.text(text,x+1,y);
           x+=widths[index];
         }
-        doc.setDrawColor('#e0cbae');doc.line(margin,y+height-3,195,y+height-3);
+        doc.setDrawColor('#dccdb8');doc.line(margin,y+height-3,195,y+height-3);
         y+=height;
       }
     }
-    doc.setTextColor(burgundy);wrap('ACTA · SESIÓN DE EVALUACIÓN',16,true);doc.setTextColor('#2b2016');
+    doc.setTextColor(burgundy);wrap('ACTA · SESIÓN DE EVALUACIÓN',16,true);doc.setTextColor('#1f2a24');
     wrap((ACTA_CODE?ACTA_CODE+'  ·  ':'')+'La Devesa School Elche  ·  Curso '+data.year);
     wrap('Nivel: '+data.course+'  ·  Grupo: '+data.group+'  ·  Evaluación: '+page.label);
     wrap('Tutor/a: '+(data.tutor||'________________________________'));
@@ -73,7 +73,7 @@ globalThis.ActaExport = (() => {
       if(section.note) wrap(section.note);
       else if(section.editable) {
         reserve(10);
-        doc.setDrawColor('#e0cbae');
+        doc.setDrawColor('#dccdb8');
         doc.line(margin,y+3,195,y+3);y+=10;
       }
     }
@@ -81,7 +81,7 @@ globalThis.ActaExport = (() => {
   }
   const esc = value => String(value).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   function paragraph(value='',options={}) {
-    const {size=20,bold=false,color='2B2016',page=false,align='left'}=options;
+    const {size=20,bold=false,color='1F2A24',page=false,align='left'}=options;
     const lines=String(value).split('\n').map(text=>'<w:t xml:space="preserve">'+esc(text)+'</w:t>').join('<w:br/>');
     return '<w:p><w:pPr>'+ (page?'<w:pageBreakBefore/>':'')+'<w:spacing w:after="90"/><w:jc w:val="'+align+'"/></w:pPr><w:r><w:rPr><w:color w:val="'+color+'"/><w:sz w:val="'+size+'"/>'+(bold?'<w:b/>':'')+'</w:rPr>'+lines+'</w:r></w:p>';
   }
@@ -89,17 +89,17 @@ globalThis.ActaExport = (() => {
     const total=widths.reduce((a,b)=>a+b,0);
     return '<w:tbl><w:tblPr><w:tblW w:w="'+total+'" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:bottom w:val="single" w:sz="4" w:color="DBC4CC"/><w:insideH w:val="single" w:sz="4" w:color="DBC4CC"/></w:tblBorders></w:tblPr><w:tblGrid>'+widths.map(width=>'<w:gridCol w:w="'+width+'"/>').join('')+'</w:tblGrid>'+
       rows.map((cells,row)=>'<w:tr><w:trPr><w:cantSplit/>'+(!row&&!colors?'<w:tblHeader/>':'')+'</w:trPr>'+cells.map((cell,index)=>{
-        const fill=colors?.[index] || (row===0?'F1D9BC':'FFFFFF');
+        const fill=colors?.[index] || (row===0?'F1E3CC':'FFFFFF');
         return '<w:tc><w:tcPr><w:tcW w:w="'+widths[index]+'" w:type="dxa"/><w:shd w:fill="'+fill+'"/></w:tcPr>'+paragraph(cell,{size:colors?10:17,bold:row===0})+'</w:tc>';
       }).join('')+'</w:tr>').join('')+'</w:tbl>';
   }
   function word(data) {
     const body = data.pages.map((page,index)=>{
-      let xml=paragraph('ACTA · SESIÓN DE EVALUACIÓN',{size:32,bold:true,color:'065F58',page:index>0})+
+      let xml=paragraph('ACTA · SESIÓN DE EVALUACIÓN',{size:32,bold:true,color:'1F4E3C',page:index>0})+
         paragraph((ACTA_CODE?ACTA_CODE+'  ·  ':'')+'La Devesa School Elche  ·  Curso '+data.year)+
         paragraph('Nivel: '+data.course+'  ·  Grupo: '+data.group+'  ·  Evaluación: '+page.label)+
         paragraph('Tutor/a: '+(data.tutor||'________________________________'))+
-        paragraph('1. Resultados del grupo',{bold:true,color:'065F58'})+
+        paragraph('1. Resultados del grupo',{bold:true,color:'1F4E3C'})+
         wordTable([headings,...data.table],[2600,...Array(8).fill(870)])+
         paragraph(ActaModel.tableNote,{size:16});
       if (page.summary?.roster) {
@@ -110,7 +110,7 @@ globalThis.ActaExport = (() => {
           paragraph(chartLabel(page.summary),{size:16});
       }
       for(const section of page.sections){
-        xml+=paragraph(section.number+'. '+section.title,{bold:true,color:'065F58'});
+        xml+=paragraph(section.number+'. '+section.title,{bold:true,color:'1F4E3C'});
         if(ActaModel.instructions[section.number]) xml+=paragraph(ActaModel.instructions[section.number],{size:16});
         if(section.number===3 && failures(page).length) xml+=wordTable([failureHeaders,...failures(page)],[3300,5090,1170]);
         xml+=section.lines.map(text=>paragraph(text)).join('');

@@ -194,8 +194,8 @@ const dopDashboard = (() => {
     if(report.stats.n){
       const {stats}=report;
       text('Media '+fmtValue(stats.mean)+' · '+format(failRate(stats),'fail')+' de insuficientes · '+stats.n+' calificaciones válidas',10,true);
-      doc.setFillColor('#0b7a72');doc.rect(15,y,175*stats.rate/100,3,'F');
-      doc.setFillColor('#065f58');doc.rect(15+175*stats.rate/100,y,175*(100-stats.rate)/100,3,'F');
+      doc.setFillColor('#2f6b54');doc.rect(15,y,175*stats.rate/100,3,'F');
+      doc.setFillColor('#1f4e3c');doc.rect(15+175*stats.rate/100,y,175*(100-stats.rate)/100,3,'F');
       y+=8;
     }
     if(report.series?.length){
@@ -203,10 +203,10 @@ const dopDashboard = (() => {
       const baseline=y+43;
       const x=i=>38+i*66;
       const lineY=value=>baseline-value*3.7;
-      const colors=['#065f58','#0b7a72','#76506f','#8a4322','#584843'];
+      const colors=['#1f4e3c','#2f6b54','#76506f','#a0602a','#584843'];
       doc.setFontSize(8);
       for(const tick of [0,5,10]){
-        doc.setDrawColor('#e0cbae');doc.line(30,lineY(tick),250,lineY(tick));
+        doc.setDrawColor('#dccdb8');doc.line(30,lineY(tick),250,lineY(tick));
         doc.text(String(tick),20,lineY(tick)+1);
       }
       periods.forEach((period,i)=>doc.text(labels[period],x(i),baseline+6,{align:'center'}));
@@ -223,7 +223,7 @@ const dopDashboard = (() => {
       report.series.forEach(({label},index)=>{
         doc.setTextColor(colors[index%colors.length]);text(label,8);
       });
-      doc.setTextColor('#2b2016');
+      doc.setTextColor('#1f2a24');
     }
     for(const note of report.notes)text(note);
     const {headers,rows}=report;
@@ -235,10 +235,10 @@ const dopDashboard = (() => {
         const lines=indexes.map((index,i)=>doc.splitTextToSize(String(values[index]??'—'),widths[i]-4));
         const height=4+Math.max(...lines.map(cell=>cell.length))*3.6;
         if(y+height>196){doc.addPage();y=15;if(!header)row(headers,true);}
-        if(header){doc.setFillColor('#f1d9bc');doc.rect(15,y-3,265,height,'F');}
+        if(header){doc.setFillColor('#f1e3cc');doc.rect(15,y-3,265,height,'F');}
         let x=15;
         lines.forEach((cell,index)=>{doc.text(cell,x+2,y,{lineHeightFactor:1.15});x+=widths[index];});
-        doc.setDrawColor('#e0cbae');doc.line(15,y+height-3,280,y+height-3);
+        doc.setDrawColor('#dccdb8');doc.line(15,y+height-3,280,y+height-3);
         y+=height;
       }
       y+=8;row(headers,true);
@@ -611,7 +611,7 @@ const dopDashboard = (() => {
   }
   const meanChoice={period:'all',group:'AB',scope:'courses'};
   const meanPeriods={'1EV':'1.º trimestre','2EV':'2.º trimestre','3EV':'3.º trimestre',FINAL:'Final'};
-  const meanColors={'1EV':'#256895','2EV':'#42704a','3EV':'#065f58',FINAL:'#065f58'};
+  const meanColors={'1EV':'#256895','2EV':'#42704a','3EV':'#1f4e3c',FINAL:'#1f4e3c'};
   const meanGroups={A:'Grupo A',B:'Grupo B',AB:'Grupos A + B'};
   const meanScopes={courses:'Por curso',stages:'Por etapa',center:'Todo el centro'};
   const shortCourse=course=>course.replace('Primaria','Prim.').replace('Bachillerato','Bach.');
@@ -649,8 +649,8 @@ const dopDashboard = (() => {
     },'image/png');
   }
   function meanImageTitle(ctx,title,context) {
-    ctx.fillStyle='#065f58';ctx.font='bold 23px sans-serif';ctx.fillText(title,26,34);
-    ctx.fillStyle='#3e3023';ctx.font='15px sans-serif';ctx.fillText(context,26,59);
+    ctx.fillStyle='#1f4e3c';ctx.font='bold 23px sans-serif';ctx.fillText(title,26,34);
+    ctx.fillStyle='#34403a';ctx.font='15px sans-serif';ctx.fillText(context,26,59);
   }
   const meanValue=({stats,partial})=>stats.n?fmtValue(stats.mean)+(partial?'*':''):'—';
   const meanCount=({stats})=>stats.n?' · '+stats.n+' notas':'';
@@ -658,17 +658,17 @@ const dopDashboard = (() => {
     const width=Math.max(620,248+selected.length*182), top=111, rowHeight=34;
     const {canvas,ctx}=meanCanvas(width,top+rows.length*rowHeight+65);
     meanImageTitle(ctx,'Tabla de medias',context);
-    ctx.fillStyle='#f1d9bc';ctx.fillRect(20,80,width-40,31);
-    ctx.fillStyle='#2b2016';ctx.font='bold 15px sans-serif';
+    ctx.fillStyle='#f1e3cc';ctx.fillRect(20,80,width-40,31);
+    ctx.fillStyle='#1f2a24';ctx.font='bold 15px sans-serif';
     ctx.fillText('Curso / ámbito',28,101);
     selected.forEach((period,i)=>ctx.fillText(meanPeriods[period],248+i*182,101));
     rows.forEach(({name,cells},index)=>{
       const y=top+index*rowHeight;
-      ctx.fillStyle=index%2?'#fbf6ef':'#fff';ctx.fillRect(20,y,width-40,rowHeight);
-      ctx.fillStyle='#2b2016';ctx.font='15px sans-serif';ctx.fillText(name,28,y+22);
+      ctx.fillStyle=index%2?'#f6f0ea':'#fff';ctx.fillRect(20,y,width-40,rowHeight);
+      ctx.fillStyle='#1f2a24';ctx.font='15px sans-serif';ctx.fillText(name,28,y+22);
       cells.forEach((cell,i)=>ctx.fillText(meanValue(cell)+meanCount(cell),248+i*182,y+22));
     });
-    ctx.font='13px sans-serif';ctx.fillStyle='#6b5a45';
+    ctx.font='13px sans-serif';ctx.fillStyle='#55625a';
     ctx.fillText('— Sin notas válidas.  * Cobertura parcial de los grupos seleccionados.',26,top+rows.length*rowHeight+30);
     return canvas;
   }
@@ -681,12 +681,12 @@ const dopDashboard = (() => {
     const y=value=>bottom-(bottom-top)*value/10;
     ctx.lineWidth=1;
     for(const tick of [0,2,4,6,8,10]){
-      ctx.strokeStyle='#e8d6bc';ctx.beginPath();ctx.moveTo(left,y(tick));ctx.lineTo(right,y(tick));ctx.stroke();
-      ctx.fillStyle='#6b5a45';ctx.font='13px sans-serif';ctx.textAlign='right';ctx.fillText(String(tick),left-9,y(tick)+4);
+      ctx.strokeStyle='#e3d9cc';ctx.beginPath();ctx.moveTo(left,y(tick));ctx.lineTo(right,y(tick));ctx.stroke();
+      ctx.fillStyle='#55625a';ctx.font='13px sans-serif';ctx.textAlign='right';ctx.fillText(String(tick),left-9,y(tick)+4);
     }
     ctx.textAlign='center';
     rows.forEach(({name},index)=>{
-      ctx.fillStyle='#2b2016';ctx.font='12px sans-serif';ctx.fillText(shortCourse(name),x(index),348);
+      ctx.fillStyle='#1f2a24';ctx.font='12px sans-serif';ctx.fillText(shortCourse(name),x(index),348);
     });
     ctx.textAlign='left';
     selected.forEach((period,column)=>{
@@ -714,11 +714,11 @@ const dopDashboard = (() => {
       ctx.font='14px sans-serif';ctx.fillText(meanPeriods[period],legendX+23,90);
     });
     if(!rows.some(({cells})=>cells.some(({stats})=>stats.n))){
-      ctx.fillStyle='#6b5a45';ctx.textAlign='center';ctx.font='16px sans-serif';
+      ctx.fillStyle='#55625a';ctx.textAlign='center';ctx.font='16px sans-serif';
       ctx.fillText('Sin notas válidas para esta selección',width/2,220);
       ctx.textAlign='left';
     }
-    ctx.fillStyle='#6b5a45';ctx.font='13px sans-serif';
+    ctx.fillStyle='#55625a';ctx.font='13px sans-serif';
     ctx.fillText('Punto hueco: cobertura parcial. Los huecos indican que faltan notas válidas.',26,385);
     canvas.setAttribute('role','img');
     canvas.setAttribute('aria-label','Gráfica lineal de medias. Los valores exactos están en la tabla anterior.');
@@ -970,7 +970,7 @@ const dopDashboard = (() => {
   }
   const centerChoice={stage:'',course:'',group:'',subject:'',period:'',reference:null,map:false,metric:'fail',dimension:'levels'};
   const distributionNames=['Menos de 5','De 5 a menos de 7','De 7 a menos de 9','De 9 a 10'];
-  const distributionColors=['#a3172b','#0b7a72','#256895','#42704a'];
+  const distributionColors=['#a3172b','#2f6b54','#256895','#42704a'];
   const totalLabel=(count,total)=>total?count+' de '+total+' ('+format(100*count/total,'fail')+')':'—';
   function centerDonuts(parent,title,entries,labels,onSelect) {
     parent.append(element('h3',title));

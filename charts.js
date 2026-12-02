@@ -1,7 +1,7 @@
 'use strict';
 
 const gradesCharts = (() => {
-  const palette=['#065f58','#0b7a72','#76506f','#8a4322','#584843'];
+  const palette=['#1f4e3c','#2f6b54','#76506f','#a0602a','#584843'];
   const bandNames=['Menos de 5','De 5 a menos de 7','De 7 a menos de 9','De 9 a 10'];
   const types=[['subject','Materia'],['student','Alumno'],['course','Curso o grupo']];
   const selection={type:'subject',subject:'',distribution:'',student:'',studentSubject:'',first:'',second:''};
@@ -65,9 +65,9 @@ const gradesCharts = (() => {
     }
     const x=index=>ticks?(ticks.length===1?width/2:65+index*(width-130)/(ticks.length-1)):65+index*181;
     const y=value=>235-20*value;
-    if(!ticks)draw('rect',{x:x(3)-55,y:28,width:110,height:216,fill:'#f3e7d6',rx:6});
+    if(!ticks)draw('rect',{x:x(3)-55,y:28,width:110,height:216,fill:'#ede4d9',rx:6});
     for(const value of (individual?[0,2,4,6,8,10]:[0,2,4,5,6,8,10])) {
-      draw('line',{x1:44,x2:width-32,y1:y(value),y2:y(value),stroke:value===5?'#065f58':'#e0cbae','stroke-dasharray':value===5?'5 4':''});
+      draw('line',{x1:44,x2:width-32,y1:y(value),y2:y(value),stroke:value===5?'#1f4e3c':'#dccdb8','stroke-dasharray':value===5?'5 4':''});
       draw('text',{x:34,y:y(value)+4,'text-anchor':'end',class:'grade-line-label'},value);
     }
     (ticks||periods.map(period=>labels[period])).forEach((label,index)=>draw('text',{x:x(index),y:264,'text-anchor':'middle',class:'grade-line-label'},label));
@@ -97,7 +97,7 @@ const gradesCharts = (() => {
           swatch.style.borderColor=color;
         } else swatch.style.background=color;
         const description=individual
-          ? index===0 ? 'Verde azulado · Nota del alumno' : 'Ocre · '+label
+          ? index===0 ? 'Verde · Nota del alumno' : 'Ocre · '+label
           : label;
         entry.append(swatch,description);legend.append(entry);
       });

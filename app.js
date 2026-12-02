@@ -359,7 +359,7 @@ function showGradesTable(records) {
   scroll.setAttribute('role','region');
   scroll.setAttribute('aria-label',combined?'Tabla de notas de todas las evaluaciones':'Tabla de notas del '+labels[matrixPeriod]);
   scroll.append(grid);
-  parent.append(element('p','Las notas inferiores a 5 se resaltan en color teja. La raya indica que no hay nota registrada.','muted'),scroll);
+  parent.append(element('p','Las notas inferiores a 5 se resaltan en marrón. La raya indica que no hay nota registrada.','muted'),scroll);
 }
 function graph(parent,title,items) {
   const legend=element('p',undefined,'chart-key');
@@ -539,8 +539,8 @@ function downloadPdf(report) {
       line(label,10,true);
       if(!stats.n){line('Sin notas');continue;}
       line(stats.n+' notas · Media '+fmt.format(stats.mean)+' · '+stats.pass+' aprobadas · '+stats.fail+' suspensas · '+fmt.format(stats.rate)+' % de aprobados',9);
-      doc.setFillColor('#0b7a72');doc.rect(16,y,178*stats.rate/100,2.5,'F');
-      doc.setFillColor('#8a4322');doc.rect(16+178*stats.rate/100,y,178*(100-stats.rate)/100,2.5,'F');
+      doc.setFillColor('#2f6b54');doc.rect(16,y,178*stats.rate/100,2.5,'F');
+      doc.setFillColor('#a0602a');doc.rect(16+178*stats.rate/100,y,178*(100-stats.rate)/100,2.5,'F');
       y+=8;
     }
   }
